@@ -1,0 +1,1604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Services | ShopEase</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+    <style>
+
+        /* ==============================
+           GLOBAL STYLES
+        ============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --secondary: #7c3aed;
+            --dark: #0f172a;
+            --text: #475569;
+            --light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* ==============================
+           NAVIGATION BAR
+        ============================== */
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            left: 0;
+            bottom: -6px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        /* ==============================
+           HERO SECTION
+        ============================== */
+
+        .hero {
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            background: linear-gradient(
+                135deg,
+                #312e81,
+                #4f46e5,
+                #7c3aed
+            );
+            background-size: 200% 200%;
+            animation: gradientMove 8s ease infinite;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 7px 20px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 60px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #e0e7ff;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px #00000030;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            animation: floating 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .circle-one {
+            width: 250px;
+            height: 250px;
+            top: -80px;
+            left: -60px;
+        }
+
+        .circle-two {
+            width: 300px;
+            height: 300px;
+            bottom: -100px;
+            right: -70px;
+            animation-delay: 2s;
+        }
+
+        .circle-three {
+            width: 90px;
+            height: 90px;
+            right: 18%;
+            top: 15%;
+            animation-delay: 1s;
+        }
+
+        /* ==============================
+           SECTION HEADINGS
+        ============================== */
+
+        section {
+            scroll-margin-top: 90px;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .section-heading span {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: var(--text);
+        }
+
+        /* ==============================
+           SERVICES SECTION
+        ============================== */
+
+        .services {
+            padding: 90px 8%;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+            gap: 28px;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 35px 28px;
+            border-radius: 18px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            height: 4px;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--secondary)
+            );
+            transform: scaleX(0);
+            transition: 0.35s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 45px #4f46e515;
+            border-color: #c7d2fe;
+        }
+
+        .service-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef2ff;
+            color: var(--primary);
+            font-size: 27px;
+            margin-bottom: 22px;
+            transition: 0.35s;
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--primary);
+            color: white;
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .learn-more {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .learn-more i {
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        .learn-more:hover i {
+            transform: translateX(6px);
+        }
+
+        /* ==============================
+           STATISTICS
+        ============================== */
+
+        .statistics {
+            padding: 65px 8%;
+            background: var(--dark);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .stat-item i {
+            font-size: 32px;
+            color: #a5b4fc;
+            margin-bottom: 15px;
+        }
+
+        .stat-item h3 {
+            font-size: 38px;
+            color: white;
+        }
+
+        .stat-item p {
+            color: #cbd5e1;
+        }
+
+        .demo-note {
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 25px;
+        }
+
+        /* ==============================
+           WHY CHOOSE US
+        ============================== */
+
+        .why-us {
+            padding: 90px 8%;
+            background: white;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .benefit {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 25px;
+            border-radius: 12px;
+            background: var(--light);
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .benefit:hover {
+            transform: translateY(-5px);
+            border-color: #a5b4fc;
+        }
+
+        .benefit i {
+            font-size: 25px;
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .benefit h3 {
+            margin-bottom: 7px;
+        }
+
+        .benefit p {
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        /* ==============================
+           FAQ SECTION
+        ============================== */
+
+        .faq {
+            padding: 90px 8%;
+        }
+
+        .faq-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        details {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            padding: 20px 25px;
+            transition: 0.3s;
+        }
+
+        details[open] {
+            border-color: #a5b4fc;
+            box-shadow: 0 5px 20px #4f46e510;
+        }
+
+        summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        details p {
+            margin-top: 15px;
+            color: var(--text);
+            animation: fadeUp 0.3s ease;
+        }
+
+        /* ==============================
+           CUSTOMER SUPPORT
+        ============================== */
+
+        .support {
+            padding: 75px 8%;
+            background: linear-gradient(
+                135deg,
+                #4338ca,
+                #7c3aed
+            );
+            color: white;
+            text-align: center;
+        }
+
+        .support > i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .support h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .support p {
+            color: #e0e7ff;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .support-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .support-btn {
+            background: white;
+            color: var(--primary);
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .support-btn:hover {
+            transform: translateY(-5px);
+        }
+
+        .outline-btn {
+            border: 1px solid white;
+            background: transparent;
+            color: white;
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            background: #020617;
+            color: #cbd5e1;
+            padding: 60px 8% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+
+        footer h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        footer a {
+            color: #cbd5e1;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            color: #a5b4fc;
+            transform: translateX(4px);
+        }
+
+        .footer-brand {
+            font-size: 28px;
+            color: white;
+        }
+
+        .footer-brand i {
+            color: #a5b4fc;
+        }
+
+        .copyright {
+            border-top: 1px solid #1e293b;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* ==============================
+           BACK TO TOP BUTTON
+        ============================== */
+
+        #backToTop {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px #00000030;
+        }
+
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #backToTop:hover {
+            transform: translateY(-5px);
+        }
+
+        /* ==============================
+           ANIMATIONS
+        ============================== */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        @keyframes gradientMove {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.7s ease,
+                        transform 0.7s ease;
+        }
+
+        .js .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==============================
+           RESPONSIVE DESIGN
+        ============================== */
+
+        @media (max-width: 1000px) {
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 25px;
+                box-shadow: 0 10px 20px #00000010;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 420px;
+            }
+
+            .service-grid,
+            .benefit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services,
+            .why-us,
+            .faq {
+                padding: 60px 5%;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-item h3 {
+                font-size: 28px;
+            }
+
+            .support h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+            .js .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-bag-shopping"></i>
+            Shop<span>Ease</span>
+        </a>
+
+        <button class="menu-btn"
+                id="menuBtn"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li><a href="index.html">Home</a></li>
+
+            <li><a href="about.html">About</a></li>
+
+            <li>
+                <a href="services.html"
+                   class="active"
+                   aria-current="page">
+                    Services
+                </a>
+            </li>
+
+            <li><a href="contacts.html">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="circle circle-one"></div>
+        <div class="circle circle-two"></div>
+        <div class="circle circle-three"></div>
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                <i class="fa-solid fa-star"></i>
+                Customer First, Always
+            </span>
+
+            <h1>Exceptional Services.<br>Effortless Shopping.</h1>
+
+            <p>
+                Experience convenient online shopping with
+                fast delivery, secure payments, quality
+                products and dedicated customer support.
+            </p>
+
+            <a href="#services" class="hero-btn">
+                Explore Our Services
+                <i class="fa-solid fa-arrow-down"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+
+    <section class="services" id="services">
+
+        <div class="section-heading reveal">
+
+            <span>What We Offer</span>
+
+            <h2>Our Premium Services</h2>
+
+            <p>
+                Everything you need for a smooth, reliable
+                and enjoyable online shopping experience.
+            </p>
+
+        </div>
+
+        <div class="service-grid">
+
+            <article class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+
+                <h3>Fast Delivery</h3>
+
+                <p>
+                    Get your favourite products delivered
+                    safely to your doorstep with convenient
+                    shipping options.
+                </p>
+
+                <a href="#faq" class="learn-more">
+                    Learn More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </article>
+
+
+            <article class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <h3>Secure Payments</h3>
+
+                <p>
+                    Shop confidently with payment options
+                    including UPI, debit cards, credit cards
+                    and cash on delivery where available.
+                </p>
+
+                <a href="#faq" class="learn-more">
+                    Learn More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </article>
+
+
+            <article class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </div>
+
+                <h3>Easy Returns</h3>
+
+                <p>
+                    Enjoy a convenient return and replacement
+                    process for eligible products according
+                    to our return policy.
+                </p>
+
+                <a href="#faq" class="learn-more">
+                    Learn More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </article>
+
+
+            <article class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <h3>Customer Support</h3>
+
+                <p>
+                    Our customer support team helps you
+                    with product enquiries, orders, payments
+                    and delivery-related questions.
+                </p>
+
+                <a href="#support" class="learn-more">
+                    Get Support
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </article>
+
+
+            <article class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+
+                <h3>Quality Products</h3>
+
+                <p>
+                    Discover carefully selected products
+                    across multiple categories to meet
+                    your everyday shopping needs.
+                </p>
+
+                <a href="products.html" class="learn-more">
+                    View Products
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </article>
+
+
+            <article class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-tags"></i>
+                </div>
+
+                <h3>Exclusive Offers</h3>
+
+                <p>
+                    Explore special discounts, seasonal
+                    sales and exciting offers on your
+                    favourite products.
+                </p>
+
+                <a href="products.html" class="learn-more">
+                    Explore Offers
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ANIMATED STATISTICS -->
+
+    <section class="statistics" id="statistics">
+
+        <div class="stats-grid">
+
+            <div class="stat-item">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h3>
+                    <span class="counter"
+                          data-target="10000">0</span>+
+                </h3>
+
+                <p>Happy Customers</p>
+
+            </div>
+
+            <div class="stat-item">
+
+                <i class="fa-solid fa-box"></i>
+
+                <h3>
+                    <span class="counter"
+                          data-target="5000">0</span>+
+                </h3>
+
+                <p>Products Available</p>
+
+            </div>
+
+            <div class="stat-item">
+
+                <i class="fa-solid fa-truck"></i>
+
+                <h3>
+                    <span class="counter"
+                          data-target="15000">0</span>+
+                </h3>
+
+                <p>Orders Delivered</p>
+
+            </div>
+
+            <div class="stat-item">
+
+                <i class="fa-solid fa-star"></i>
+
+                <h3>
+                    <span class="counter"
+                          data-target="98">0</span>%
+                </h3>
+
+                <p>Customer Satisfaction</p>
+
+            </div>
+
+        </div>
+
+        <p class="demo-note">
+            Illustrative statistics for demonstration.
+        </p>
+
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+
+    <section class="why-us">
+
+        <div class="section-heading reveal">
+
+            <span>Our Advantages</span>
+
+            <h2>Why Choose ShopEase?</h2>
+
+            <p>
+                We focus on convenience, quality
+                and customer satisfaction.
+            </p>
+
+        </div>
+
+        <div class="benefit-grid">
+
+            <div class="benefit reveal">
+
+                <i class="fa-solid fa-truck-fast"></i>
+
+                <div>
+                    <h3>Free Shipping Offers</h3>
+                    <p>
+                        Enjoy free shipping on eligible
+                        orders and selected products.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="benefit reveal">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <div>
+                    <h3>Privacy & Security</h3>
+                    <p>
+                        Designed with customer privacy
+                        and safe shopping in mind.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="benefit reveal">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <div>
+                    <h3>Affordable Prices</h3>
+                    <p>
+                        Discover quality products at
+                        competitive and affordable prices.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="benefit reveal">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <div>
+                    <h3>Order Tracking</h3>
+                    <p>
+                        Stay informed about your order
+                        from dispatch to delivery.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FAQ SECTION -->
+
+    <section class="faq" id="faq">
+
+        <div class="section-heading reveal">
+
+            <span>Need Help?</span>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p>
+                Find answers to common shopping questions.
+            </p>
+
+        </div>
+
+        <div class="faq-container reveal">
+
+            <details>
+
+                <summary>
+                    How can I place an order?
+                </summary>
+
+                <p>
+                    Browse products, select your favourite
+                    items, add them to your cart and proceed
+                    to checkout.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    How long does delivery take?
+                </summary>
+
+                <p>
+                    Delivery time depends on your location,
+                    product availability and selected
+                    shipping method.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Which payment methods are accepted?
+                </summary>
+
+                <p>
+                    Our proposed payment options include
+                    UPI, debit cards, credit cards and
+                    cash on delivery.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can I return a product?
+                </summary>
+
+                <p>
+                    Eligible products can be returned
+                    according to the applicable return
+                    and replacement policy.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    How can I track my order?
+                </summary>
+
+                <p>
+                    Once order tracking is implemented,
+                    customers can check their delivery
+                    status from their account.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    How do I contact customer support?
+                </summary>
+
+                <p>
+                    Visit our Contact page to submit
+                    your questions or enquiries.
+                </p>
+
+            </details>
+
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOMER SUPPORT -->
+
+    <section class="support" id="support">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <h2>Need Assistance?</h2>
+
+        <p>
+            Have questions about your order or our services?
+            We are here to help you enjoy a better
+            shopping experience.
+        </p>
+
+        <div class="support-buttons">
+
+            <a href="contact.html" class="support-btn">
+                <i class="fa-solid fa-envelope"></i>
+                Contact Us
+            </a>
+
+            <a href="#faq" class="support-btn outline-btn">
+                <i class="fa-solid fa-circle-question"></i>
+                Help Center
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h3 class="footer-brand">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    ShopEase
+                </h3>
+
+                <p>
+                    Your destination for convenient,
+                    affordable and enjoyable online shopping.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="products.html">Products</a>
+                <a href="services.html">Services</a>
+
+            </div>
+
+            <div>
+
+                <h3>Customer Care</h3>
+
+                <a href="#faq">FAQs</a>
+                <a href="#support">Help Center</a>
+                <a href="contact.html">Contact Us</a>
+
+            </div>
+
+            <div>
+
+                <h3>Our Services</h3>
+
+                <p>
+                    <i class="fa-solid fa-truck"></i>
+                    Convenient Delivery
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Secure Shopping
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-headset"></i>
+                    Customer Assistance
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            &copy; <span id="year">2026</span> ShopEase.
+            All Rights Reserved. | Developed by Team Website
+
+        </div>
+
+    </footer>
+
+
+    <!-- BACK TO TOP BUTTON -->
+
+    <button id="backToTop" aria-label="Back to top">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Mobile navigation
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("open");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+            menuBtn.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+
+        });
+
+        document.querySelectorAll(".nav-links a")
+            .forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    navLinks.classList.remove("open");
+
+                    menuBtn.setAttribute(
+                        "aria-expanded", "false"
+                    );
+
+                    menuBtn.innerHTML =
+                        '<i class="fa-solid fa-bars"></i>';
+
+                });
+
+            });
+
+
+        // Scroll reveal animation
+
+        if ("IntersectionObserver" in window) {
+
+            document.documentElement.classList.add("js");
+
+            const revealObserver =
+                new IntersectionObserver(entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add(
+                                "visible"
+                            );
+
+                            revealObserver.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    });
+
+                }, { threshold: 0.1 });
+
+            document.querySelectorAll(".reveal")
+                .forEach(element => {
+
+                    revealObserver.observe(element);
+
+                });
+
+        }
+
+
+        // Animated statistics counters
+
+        const counters =
+            document.querySelectorAll(".counter");
+
+        function animateCounters() {
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            counters.forEach(counter => {
+
+                const target =
+                    Number(counter.dataset.target);
+
+                if (reducedMotion) {
+
+                    counter.textContent =
+                        target.toLocaleString("en-IN");
+
+                    return;
+
+                }
+
+                const duration = 1800;
+                const startTime = performance.now();
+
+                function updateCounter(currentTime) {
+
+                    const progress = Math.min(
+                        (currentTime - startTime) / duration,
+                        1
+                    );
+
+                    counter.textContent = Math.floor(
+                        progress * target
+                    ).toLocaleString("en-IN");
+
+                    if (progress < 1) {
+
+                        requestAnimationFrame(updateCounter);
+
+                    }
+
+                }
+
+                requestAnimationFrame(updateCounter);
+
+            });
+
+        }
+
+        if ("IntersectionObserver" in window) {
+
+            const statsObserver =
+                new IntersectionObserver(entries => {
+
+                    if (entries[0].isIntersecting) {
+
+                        animateCounters();
+
+                        statsObserver.disconnect();
+
+                    }
+
+                }, { threshold: 0.2 });
+
+            statsObserver.observe(
+                document.getElementById("statistics")
+            );
+
+        } else {
+
+            animateCounters();
+
+        }
+
+
+        // Open only one FAQ at a time
+
+        const faqItems =
+            document.querySelectorAll(".faq details");
+
+        faqItems.forEach(item => {
+
+            item.addEventListener("toggle", () => {
+
+                if (item.open) {
+
+                    faqItems.forEach(otherItem => {
+
+                        if (otherItem !== item) {
+
+                            otherItem.open = false;
+
+                        }
+
+                    });
+
+                }
+
+            });
+
+        });
+
+
+        // Back to top button
+
+        const backToTop =
+            document.getElementById("backToTop");
+
+        window.addEventListener("scroll", () => {
+
+            backToTop.classList.toggle(
+                "show",
+                window.scrollY > 300
+            );
+
+        }, { passive: true });
+
+        backToTop.addEventListener("click", () => {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+
+        // Automatically update copyright year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
