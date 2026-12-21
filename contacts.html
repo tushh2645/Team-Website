@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,70 +7,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Contact Us</title>
+    <title>Contact Us - ShopEase</title>
+
+    <link rel="stylesheet" href="style.css">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-        }
-
-        header {
-            background-color: #222;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .container {
-            width: 90%;
+        .contact-form-container {
             max-width: 600px;
-            margin: 40px auto;
-            background: white;
+            margin: 30px auto;
             padding: 25px;
+            background: white;
             border-radius: 10px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
 
-        h2 {
+        .contact-form-container h2 {
             text-align: center;
             color: #333;
         }
 
-        label {
+        .contact-form label {
             display: block;
             margin-top: 12px;
             font-weight: bold;
             color: #333;
         }
 
-        input, textarea {
+        .contact-form input,
+        .contact-form textarea {
             width: 100%;
             padding: 12px;
             margin: 8px 0;
+            box-sizing: border-box;
             border: 1px solid #ccc;
             border-radius: 5px;
             font-family: Arial, sans-serif;
             font-size: 14px;
         }
 
-        input:focus, textarea:focus {
+        .contact-form input:focus,
+        .contact-form textarea:focus {
             outline: none;
             border-color: #222;
-            box-shadow: 0 0 4px rgba(34, 34, 34, 0.3);
         }
 
-        textarea {
+        .contact-form textarea {
             resize: vertical;
         }
 
-        button {
+        .contact-form button {
             background-color: #222;
             color: white;
             padding: 12px 25px;
@@ -80,7 +66,7 @@
             margin-top: 10px;
         }
 
-        button:hover {
+        .contact-form button:hover {
             background-color: #444;
         }
 
@@ -93,8 +79,8 @@
 
         .contact-info {
             margin-top: 30px;
-            border-top: 1px solid #ddd;
             padding-top: 15px;
+            border-top: 1px solid #ddd;
         }
 
         .contact-info a {
@@ -106,25 +92,13 @@
             text-decoration: underline;
         }
 
-        footer {
-            text-align: center;
-            padding: 15px;
-            background: #222;
-            color: white;
-        }
-
         @media (max-width: 600px) {
-            .container {
+            .contact-form-container {
                 width: 92%;
                 padding: 18px;
-                margin: 25px auto;
             }
 
-            header h1 {
-                font-size: 24px;
-            }
-
-            button {
+            .contact-form button {
                 width: 100%;
             }
         }
@@ -133,94 +107,117 @@
 
 <body>
 
-    <header>
-        <h1>Contact Us</h1>
-        <p>We would love to hear from you!</p>
-    </header>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
 
-    <div class="container">
+        <a href="index.html" class="logo">
+            Shop<span>Ease</span>
+        </a>
 
-        <h2>Get In Touch</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contacts.html" class="active">Contact</a></li>
+        </ul>
 
-        <form id="contactForm">
+    </nav>
 
-            <label for="name">Your Name</label>
-            <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Enter Your Name"
-                required
-                minlength="2"
-            >
+    <!-- Contact Page -->
+    <div class="page-container">
 
-            <label for="email">Your Email</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter Your Email"
-                required
-            >
+        <div class="contact-form-container">
 
-            <label for="subject">Subject</label>
-            <input
-                type="text"
-                id="subject"
-                name="subject"
-                placeholder="Enter Subject"
-                required
-            >
+            <h1>Contact Us</h1>
 
-            <label for="message">Your Message</label>
-            <textarea
-                id="message"
-                name="message"
-                rows="5"
-                placeholder="Enter Your Message"
-                required
-                minlength="10"
-            ></textarea>
+            <p>We would love to hear from you!</p>
 
-            <button type="submit">Send Message</button>
+            <h2>Get In Touch</h2>
 
-            <p id="successMessage" role="status">
-                Thank you! Your form has been submitted successfully.
-            </p>
+            <form id="contactForm" class="contact-form">
 
-        </form>
+                <label for="name">Your Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter Your Name"
+                    required
+                    minlength="2"
+                >
 
-        <div class="contact-info">
+                <label for="email">Your Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter Your Email"
+                    required
+                >
 
-            <h3>Contact Information</h3>
+                <label for="subject">Subject</label>
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Enter Subject"
+                    required
+                >
 
-            <p>
-                <strong>Email:</strong>
-                <a href="mailto:info@teamwebsite.com">
-                    info@teamwebsite.com
-                </a>
-            </p>
+                <label for="message">Your Message</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="Enter Your Message"
+                    required
+                    minlength="10"
+                ></textarea>
 
-            <p>
-                <strong>Phone:</strong>
-                <a href="tel:+919876543210">
-                    +91 9876543210
-                </a>
-            </p>
+                <button type="submit">Send Message</button>
 
-            <p>
-                <strong>Address:</strong>
-                Pune, Maharashtra, India
-            </p>
+                <p id="successMessage" role="status">
+                    Thank you! Your form has been submitted successfully.
+                </p>
+
+            </form>
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+
+                <h2>Contact Information</h2>
+
+                <p>
+                    <strong>Email:</strong>
+                    <a href="mailto:info@teamwebsite.com">
+                        info@teamwebsite.com
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <a href="tel:+919876543210">
+                        +91 9876543210
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    Pune, Maharashtra, India
+                </p>
+
+            </div>
 
         </div>
 
     </div>
 
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Team Website. All Rights Reserved.</p>
+        <p>&copy; 2026 ShopEase. All Rights Reserved.</p>
     </footer>
 
+    <!-- Form Validation -->
     <script>
 
         const form = document.getElementById("contactForm");
@@ -246,3 +243,4 @@
 
 </body>
 </html>
+
